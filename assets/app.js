@@ -261,9 +261,11 @@ const govList = () => GOVS.map(g => ({ label: nm(g), alt: LANG === 'ar' ? g.fr :
    ========================================================= */
 const GAMES = [
   { id: 'wilayadle', name: 'Wilayadle', ar: 'ولايدل', daily: true, d: { en: 'Guess the governorate: region, coast, borders, population, area… green, orange or red.', fr: 'Devine le gouvernorat : région, littoral, frontières, population, superficie… vert, orange ou rouge.', ar: 'خمّن الولاية: الإقليم، الساحل، الحدود، السكان، المساحة… أخضر أو برتقالي أو أحمر.' } },
+  { id: 'matloub', name: 'Matloub', ar: 'مطلوب', daily: true, fresh: true, d: { en: 'Wanted! Find the right card in a moving crowd: outlines, impostors, mirror traps. Seven cases, lowest time wins.', fr: 'Recherché ! Trouve la bonne carte dans une foule qui bouge : silhouettes, imposteurs, pièges du miroir. Sept affaires, le meilleur temps gagne.', ar: 'مطلوب! جد البطاقة الصحيحة وسط حشد متحرّك: أشكال ودخلاء وفخاخ مرآة. سبع قضايا والأسرع يفوز.' } },
+  { id: 'zman', name: 'Zman', ar: 'زمان', daily: true, fresh: true, d: { en: 'Three snapshots of Tunisia, from Carthage to the Quartet. Pick a range of years: the narrower, the more points.', fr: 'Trois instantanés de la Tunisie, de Carthage au Quartet. Choisis une fourchette d\'années : plus elle est serrée, plus tu marques.', ar: 'ثلاث لقطات من تونس، من قرطاج إلى الرباعي. اختر مجالاً من السنوات: كلما ضاق زادت نقاطك.' } },
+  { id: 'ghouss', name: 'Ghouss', ar: 'غوص', daily: true, fresh: true, d: { en: 'Seven prompts on Tunisian food, festivals and football, 25 seconds each. The rarer your answer among players, the deeper you dive.', fr: 'Sept questions sur la cuisine, les fêtes et le foot tunisiens, 25 secondes chacune. Plus ta réponse est rare, plus tu plonges.', ar: 'سبعة أسئلة عن الأكل والأعياد وكرة القدم في تونس، 25 ثانية لكل منها. كلما كانت إجابتك أندر، غصت أعمق.' } },
   { id: 'persondle', name: 'Persondle', ar: 'شخصدل', daily: true, d: { en: 'Guess the Tunisian personality: field, birthplace, birth year… each column gets warmer.', fr: 'Devine la personnalité tunisienne : domaine, lieu et année de naissance… chaque colonne te guide.', ar: 'خمّن الشخصية التونسية: المجال، مكان وسنة الولادة… كل عمود يرشدك.' } },
   { id: 'chkoun', name: 'Chkoun?', ar: 'شكون؟', daily: true, d: { en: 'A mystery person or place. One clue to start, a new one after each wrong guess on the map.', fr: 'Une personne ou un lieu mystère. Un indice au départ, un nouveau après chaque erreur sur la carte.', ar: 'شخصية أو مكان غامض. تلميح واحد في البداية وآخر بعد كل خطأ على الخريطة.' } },
-  { id: 'ghouss', name: 'Ghouss', ar: 'غوص', daily: true, soon: true, d: { en: 'Seven prompts on Tunisian food, festivals and football. The rarer your answer among players, the deeper you dive.', fr: 'Sept questions sur la cuisine, les fêtes et le foot tunisiens. Plus ta réponse est rare, plus tu plonges.', ar: 'سبعة أسئلة عن الأكل والأعياد وكرة القدم في تونس. كلما كانت إجابتك أندر، غصت أعمق.' } },
   { id: 'tarikh', name: 'Tarikh', ar: 'تاريخ', daily: true, d: { en: 'Put Tunisian history in order, from Carthage to the Quartet, via Louis IX and the Hafsids.', fr: 'Remets l\'histoire de la Tunisie dans l\'ordre, de Carthage au Quartet, en passant par Saint Louis et les Hafsides.', ar: 'رتّب تاريخ تونس من قرطاج إلى الرباعي، مروراً بلويس التاسع والحفصيين.' } },
   { id: 'mnin', name: 'Mnin?', ar: 'منين؟', d: { en: 'Singers, clubs, dishes, monuments: tap where each one comes from.', fr: 'Chanteurs, clubs, plats, monuments : touche d\'où vient chacun.', ar: 'مطربون، نوادٍ، أطباق، معالم: اضغط على أصل كل واحد.' } },
   { id: 'blitz', name: 'Blitz', ar: 'بليتز', d: { en: 'Sixty seconds. Find as many governorates, or delegations, as you can.', fr: 'Soixante secondes. Trouve un max de gouvernorats ou de délégations.', ar: 'ستون ثانية. جد أكبر عدد من الولايات أو المعتمديات.' } },
@@ -272,12 +274,14 @@ const GAMES = [
 ];
 function home() {
   const NEWK = { persondle: 'persondle', wilayadle: 'wilayadle', chkoun: 'chkoun', ghouss: 'ghouss', tarikh: 'tarikh', mnin: 'mnin', akthar: 'akthar' };
-  const nw = id => NEWK[id] && DD(TODAY)[NEWK[id]] ? `<span class="chip new">${t('newT')}</span>` : '';
+  const nw = id => (GAMES.find(g => g.id === id) || {}).fresh || (NEWK[id] && DD(TODAY)[NEWK[id]]) ? `<span class="chip new">${t('newT')}</span>` : '';
   const st = id => { const daily = LS.get(id + ':' + TODAY); const best = LS.get(id + ':best'); return daily ? `<span class="chip ok">${t('done')}</span>` : best != null ? `<span class="chip">${t('best')} ${best}</span>` : ''; };
   const thumbs = {
     wilayadle: `<div class="thumb tgrid"><i class="ok"></i><i class="part"></i><i class="no"></i><i class="ok"></i></div>`,
     persondle: `<div class="thumb tgrid"><i class="no"></i><i class="ok"></i><i class="part"></i><i class="ok"></i></div>`,
     chkoun: `<div class="thumb q">?</div>`,
+    matloub: `<svg class="thumb" viewBox="0 0 60 60"><rect class="t-poster" x="12" y="6" width="36" height="48" rx="3"/><path class="t-line" d="M18 16 H42"/><circle class="t-dot" cx="30" cy="32" r="8"/><path class="t-line" d="M36 38 L44 46"/></svg>`,
+    zman: `<svg class="thumb" viewBox="0 0 60 60"><path class="t-line" d="M18 8 H42 M18 52 H42 M20 8 C20 24 40 28 40 52 M40 8 C40 24 20 28 20 52"/><path class="t-dot" d="M24 46 Q30 38 36 46 Z"/></svg>`,
     ghouss: `<svg class="thumb" viewBox="0 0 60 60"><path class="t-sea" d="M0 14 Q15 8 30 14 T60 14 V60 H0Z"/><circle class="t-dot" cx="30" cy="44" r="5"/><path class="t-line" d="M30 14 V38"/></svg>`,
     tarikh: `<svg class="thumb" viewBox="0 0 60 60"><path class="t-line" d="M6 30 H54"/><circle class="t-dot" cx="12" cy="30" r="4"/><circle class="t-dot2" cx="30" cy="30" r="4"/><circle class="t-dot" cx="48" cy="30" r="4"/></svg>`,
     mnin: miniMap('TN-61').replace('class="mini"', 'class="thumb mini"'),
@@ -288,7 +292,7 @@ function home() {
   app.innerHTML = `<header class="bar"><span class="brand">Lou3ab <span lang="ar">لعب</span></span><div class="bar-r">${langSwitch()}</div></header>
   <section class="hero">
     <div class="hero-t">
-      <span class="pill">${L({ en: '8 games · 3 languages', fr: '8 jeux · 3 langues', ar: '8 ألعاب · 3 لغات' })}</span>
+      <span class="pill">${L({ en: '11 games · 3 languages', fr: '11 jeux · 3 langues', ar: '11 لعبة · 3 لغات' })}</span>
       <h1><span class="h-w">Lou3ab</span><span class="h-g">Tounes</span></h1>
       <p class="h-ar" lang="ar" dir="rtl">لعب تونس</p>
       <p class="h-d">${L({ en: 'Wilayadle, Persondle, Chkoun, Tarikh… daily games about Tunisia: governorates, personalities, history, food and football.', fr: 'Wilayadle, Persondle, Chkoun, Tarikh… des jeux quotidiens sur la Tunisie : gouvernorats, personnalités, histoire, cuisine et foot.', ar: 'ولايدل، شخصدل، شكون، تاريخ… ألعاب يومية عن تونس: الولايات والشخصيات والتاريخ والأكل وكرة القدم.' })}</p>
@@ -1073,6 +1077,11 @@ function defi(code) {
   next();
 }
 
+/* ---------- arcade games (assets/arcade.js) ---------- */
+const ARC = {};
+if (window.L3B_ARCADE) window.L3B_ARCADE({ $, $$, esc, L, t, nm, shell, dayPicker, rng, shuffle, pick, LS, statBlock, countdown, cdHTML, addMadeBy, shareBtn, link, todayLink, toast, silhouette, miniMap, G, D, GOVS, DELS, TN, yearTxt, norm, TODAY,
+  gh: { ghoussPrompts, ghMatch, GHB, ghName, ghAnswer, depthFrom }, register: o => Object.assign(ARC, o) });
+
 /* =========================================================
    ROUTER
    ========================================================= */
@@ -1084,7 +1093,9 @@ function route() {
     case 'wilayadle': return wilayadle(+a || TODAY);
     case 'chkoun': return chkoun(+a || TODAY);
     case 'persondle': return persondle(+a || TODAY);
-    case 'ghouss': history.replaceState(null, '', location.pathname + location.search); return home();
+    case 'ghouss': return (ARC.ghouss || ghouss)(+a || TODAY);
+    case 'matloub': return ARC.matloub ? ARC.matloub(+a || TODAY) : home();
+    case 'zman': return ARC.zman ? ARC.zman(+a || TODAY) : home();
     case 'tarikh': return tarikh(a || TODAY);
     case 'mnin': return mnin(a);
     case 'blitz': return blitz(a);

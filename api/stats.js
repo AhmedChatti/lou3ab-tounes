@@ -7,7 +7,8 @@ const GAMES = {
   wilayadle: { max: 200 }, persondle: { max: 200 }, chkoun: { max: 6 },
   ghouss: { max: 800, bucket: 10 }, tarikh: { max: 60 },
   blitz: { max: 24 }, 'blitz-del': { max: 200 },
-  'akthar-pop': { max: 300 }, 'akthar-area': { max: 300 }, 'akthar-grow': { max: 300 }, 'akthar-theme': { max: 300 }
+  'akthar-pop': { max: 300 }, 'akthar-area': { max: 300 }, 'akthar-grow': { max: 300 }, 'akthar-theme': { max: 300 },
+  zman: { max: 300 }, matloub: { max: 600 }
 };
 // accepts the default names and any prefixed variant the Vercel integration creates (e.g. lou3ab_KV_REST_API_URL)
 const envEnd = suffix => process.env[suffix] || Object.entries(process.env).find(([k, v]) => k.endsWith('_' + suffix) && v)?.[1];
